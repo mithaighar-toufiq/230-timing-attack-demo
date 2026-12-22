@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Verdana, Geneva, system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+.topbar { display: flex; gap: 16px; align-items: center; padding: 22px 24px; border-bottom: 3px solid #2dd4bf; background: #020617; }
+.logo { width: 64px; height: 64px; flex: 0 0 auto; }
+.kicker { margin: 0; color: #2dd4bf; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+h1 { margin: 2px 0; font-size: 30px; color: #f0fdfa; }
+.sub { margin: 0; color: #94a3b8; }
+main { max-width: 920px; margin: 0 auto; padding: 20px 16px 8px; }
+.card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+.card.sim { border-left: 6px solid #facc15; }
+h2 { margin-top: 0; font-size: 19px; color: #f0fdfa; }
+code { background: #020617; color: #5eead4; padding: 2px 7px; border-radius: 5px; font-family: Consolas, monospace; }
+label { font-weight: 700; display: block; margin: 12px 0 6px; }
+input[type="text"] { width: 100%; padding: 11px 12px; font-family: Consolas, monospace; font-size: 16px; border: 2px solid #475569; border-radius: 8px; background: #020617; color: #f0fdfa; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+button { background: #0d9488; color: #fff; border: 0; border-radius: 8px; padding: 11px 18px; font-size: 15px; font-weight: 700; cursor: pointer; }
+button:hover { background: #0f766e; }
+.presets button { background: transparent; color: #5eead4; border: 2px solid #0d9488; font-weight: 600; padding: 8px 12px; }
+.error { color: #fca5a5; font-weight: 700; min-height: 1em; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { border: 1px solid #334155; padding: 8px 10px; text-align: left; font-size: 14px; }
+th { background: #020617; color: #5eead4; }
+.tag { display: inline-block; background: #facc15; color: #1c1917; font-weight: 800; font-size: 11px; padding: 2px 7px; border-radius: 4px; letter-spacing: .05em; }
+.bar-wrap { background: #0f172a; border-radius: 4px; height: 14px; min-width: 80px; }
+.bar { height: 14px; border-radius: 4px; background: #f87171; }
+.bar.flat { background: #2dd4bf; }
+.note { color: #94a3b8; font-size: 14px; }
+footer { text-align: center; padding: 18px; font-weight: 700; color: #cbd5e1; }
+@media (max-width: 640px) { h1 { font-size: 24px; } th, td { font-size: 12px; padding: 6px; } }

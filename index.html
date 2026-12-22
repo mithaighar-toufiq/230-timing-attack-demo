@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>230 Timing Attack Demo - Cybersecurity</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Timing Attack Demo logo">
+    <circle cx="32" cy="36" r="22" fill="none" stroke="#2dd4bf" stroke-width="5"/>
+    <path d="M32 36 L32 22 M32 36 L42 42" stroke="#f0fdfa" stroke-width="5" stroke-linecap="round"/>
+    <rect x="26" y="4" width="12" height="7" rx="2" fill="#2dd4bf"/>
+  </svg>
+  <div>
+    <p class="kicker">Project 230 - Cybersecurity</p>
+    <h1>Timing Attack Demo</h1>
+    <p class="sub">Why secret comparison must be constant-time.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card sim">
+    <h2>Honest labelling: what is real, what is simulated</h2>
+    <p>The <strong>comparison logic and the character-examination counts are real</strong> - the code on this page actually runs both algorithms. The <strong>nanosecond timings are SIMULATED</strong> with a simple model, because real browser timing of a few character comparisons is far below timer noise and cannot be measured honestly here. Every simulated number is labelled SIMULATED. The leak it models is real: it is why production code uses constant-time compare for tokens and MACs.</p>
+    <p>Defensive and educational only, for learning and your own systems only. Never test other people's systems without permission.</p>
+  </section>
+
+  <section class="card">
+    <h2>Compare a guess against a secret</h2>
+    <label for="secret">Secret token (demo value, stays on this page)</label>
+    <input id="secret" type="text" value="s3cr3t-token-42" maxlength="64" autocomplete="off" spellcheck="false">
+    <label for="guess">Attacker guess</label>
+    <input id="guess" type="text" value="s3cr3t-token-99" maxlength="64" autocomplete="off" spellcheck="false">
+    <div class="row">
+      <button id="compareBtn" type="button">Run both comparisons</button>
+    </div>
+    <div class="row presets">
+      <button type="button" class="preset" data-guess="x3cr3t-token-42">Wrong at first character</button>
+      <button type="button" class="preset" data-guess="s3cr3t-token-99">Wrong near the end</button>
+      <button type="button" class="preset" data-guess="s3cr3t-token-42">Exact match</button>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+    <div id="compareOut" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>Leak chart: SIMULATED time vs correct prefix length</h2>
+    <p>For each possible correct-prefix length, this builds a guess that is right up to that point and wrong after it, runs the real algorithms to count examinations, then applies the SIMULATED timing model (40 ns base + 25 ns per examined character + small deterministic jitter). Early-exit time climbs with the prefix - that slope is the side channel an attacker averages over many requests to recover a secret character by character. Constant-time stays flat.</p>
+    <button id="chartBtn" type="button">Build leak chart</button>
+    <div id="chartOut" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>The defences</h2>
+    <ul>
+      <li><strong>Constant-time comparison</strong> for secrets, tokens, password hashes and MACs: examine every byte, accumulate differences with XOR/OR, decide once at the end. In Node use <code>crypto.timingSafeEqual</code>; in Python <code>hmac.compare_digest</code>.</li>
+      <li><strong>Compare fixed-length hashes</strong> where possible, so length itself does not leak.</li>
+      <li><strong>Rate-limit and lock out</strong> repeated guesses; timing attacks need many samples, so make samples expensive.</li>
+      <li>Never use ordinary string equality (<code>==</code>, <code>===</code>) on a secret that an attacker can submit guesses against.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
